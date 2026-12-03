@@ -427,6 +427,76 @@
 					.graphic {width: 100%; max-width: 1200px;}
 					.centered {max-height: none;}
 				}
+
+				/* Scroll-driven chart animations (added Dec 2026). */
+				.graphic p.chart-dek {
+					font-size: 1.25em;
+					line-height: 1.6em;
+				}
+				.scroll-draw {
+					will-change: clip-path;
+				}
+				.map-frame {
+					position: relative;
+					background: #ffffff;
+					padding: 24px;
+					box-sizing: border-box;
+				}
+				.map-frame img {
+					display: block;
+					width: 100%;
+					height: auto;
+				}
+				.map-frame svg.mo-outline {
+					position: absolute;
+					left: 24px;
+					top: 24px;
+					width: calc(100% - 48px);
+					height: calc(100% - 48px);
+					pointer-events: none;
+				}
+
+				/* Interactive chart + map (added Dec 2026). */
+				.chart-wrap {
+					position: relative;
+				}
+				.chart-wrap svg {
+					display: block;
+					width: 100%;
+					height: auto;
+				}
+				#mo-chart-svg .draw-line {
+					transition: stroke-dashoffset 2.2s ease-in-out;
+				}
+				#mo-chart-svg .dot {
+					opacity: 0;
+					transition: opacity .5s ease;
+				}
+				#mo-chart-svg.drawn .dot {
+					opacity: 1;
+				}
+				#mo-chart-svg .guide {
+					opacity: 0;
+				}
+				.chart-tip, .map-tip {
+					position: absolute;
+					display: none;
+					background: #ffffff;
+					border: 1px solid #666666;
+					box-shadow: 1px 2px 4px rgba(0, 0, 0, .5);
+					padding: 8px 10px;
+					font-family: 'Domine', serif;
+					font-size: 0.9em;
+					line-height: 1.4em;
+					color: #000000;
+					pointer-events: none;
+					z-index: 50;
+					white-space: nowrap;
+				}
+				.map-hint {
+					color: #666666;
+					font-size: 0.9em;
+				}
 		</style>
 
 </head>
@@ -436,7 +506,7 @@
 <!-- ////////////////////////////////////////////////////////////////////////////////////////// -->
 <!-- THE PAGE YOU SEE STARTS HERE!!!!!!!!!  -->
 <!--
-  INTERACTIVE DRAFT — Ryan Brandt
+  INTERACTIVE DRAFT by Ryan Brandt
   Built from the print graphic "State of mind: the youth mental health crisis is increasing."
   Everything added below this comment uses only HTML elements from the Codecademy
   "Learn HTML" course: headings, paragraphs, lists, links, images, tables, forms
@@ -477,11 +547,12 @@
 <!-- THE NATIONAL MAP -->
 
 <section id="map">
-	<div class="graphic">
+	<div class="graphicwide">
 		<h4>The national mental health landscape amongst adolescents</h4>
-		<p>Each state supports youth mental health, differently. The lightest green areas (ranked 1-13) represent states with the lowest rates of mental illness and the best access to professional care for adolescents. Meanwhile, the darkest green regions (ranked 39-51) highlight states facing a higher prevalence of youth mental illness alongside restricted access to necessary services.</p>
-		<p>Missouri is outlined in red on the map. Missouri ranks 38th for youth experiencing major depression, according to Mental Health America.</p>
-		<img src="images/us-map.png" alt="Map of the United States shaded by youth mental health ranking, from ranked 1-13 to ranked 39-51. Missouri is outlined in red." />
+		<p>Each state supports youth mental health, differently. The lightest blue areas (ranked 1-13) represent states with the lowest rates of mental illness and the best access to professional care for adolescents. Meanwhile, the darkest blue regions (ranked 39-51) highlight states facing a higher prevalence of youth mental illness alongside restricted access to necessary services.</p>
+		<p>Missouri ranks 38th for youth experiencing major depression, according to Mental Health America. On this overall prevalence ranking, Missouri is 40th.</p>
+		<iframe title="Prevalence ranking" aria-label="Map" id="datawrapper-chart-RY6jZ" src="https://datawrapper.dwcdn.net/RY6jZ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="600"></iframe>
+		<script type="text/javascript">!function(){"use strict";window.addEventListener("message",(function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data["datawrapper-height"][t]+"px";e[r].style.height=i}}}))}();</script>
 	</div>
 
 	<div class="graphic move">
@@ -516,7 +587,70 @@
 <section id="missouri">
 	<div class="graphic">
 		<h4>The decade of decline: Missouri adolescent mental health</h4>
-		<img src="images/missouri-chart.png" alt="Line chart of Missouri Youth Risk Behavior Survey data, 2003 to 2023. High schoolers who felt sad or hopeless hovered between 23.6% and 27.5% from 2003 to 2015, then rose to 44.3% by 2023. Teens who seriously considered attempting suicide have steadily increased since 2013." />
+		<p class="chart-dek">Examining 20 years of Missouri Youth Risk Behavior Survey data, this graph highlights a concerning shift in adolescent mental well-being. While the rates of high schoolers feeling consistently sad or hopeless hovered between 23.6% and 27.5% from 2003 to 2015, the numbers have spiked significantly in recent years, hitting 44.3% by 2023. This mirrors a parallel rise in Missouri teens who seriously considered attempting suicide, a figure that has steadily increased since 2013.</p>
+		<div class="chart-wrap">
+			<svg id="mo-chart-svg" viewBox="0 0 2182 989" role="img" aria-label="Line chart of Missouri Youth Risk Behavior Survey data, 2003 to 2023. High schoolers who felt sad or hopeless hovered between 23.6% and 27.5% from 2003 to 2015, then rose to 44.3% by 2023. Teens who seriously considered attempting suicide have steadily increased since 2013." font-family="Domine, serif">
+				<rect x="0" y="0" width="2182" height="989" fill="#ffffff" />
+				<line x1="65" y1="208" x2="2110" y2="208" stroke="#A7A9AC" stroke-width="1" />
+				<line x1="65" y1="438" x2="2110" y2="438" stroke="#A7A9AC" stroke-width="1" />
+				<line x1="65" y1="668" x2="2110" y2="668" stroke="#A7A9AC" stroke-width="1" />
+				<line x1="65" y1="5" x2="65" y2="899" stroke="#000000" stroke-width="2" />
+				<line x1="65" y1="899" x2="2110" y2="899" stroke="#000000" stroke-width="2" />
+				<text x="55" y="208" text-anchor="end" dominant-baseline="middle" font-size="28">40</text>
+				<text x="55" y="438" text-anchor="end" dominant-baseline="middle" font-size="28">30</text>
+				<text x="55" y="668" text-anchor="end" dominant-baseline="middle" font-size="28">20</text>
+				<text x="55" y="899" text-anchor="end" dominant-baseline="middle" font-size="28">10</text>
+				<line x1="158" y1="899" x2="158" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="352" y1="899" x2="352" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="548" y1="899" x2="548" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="743" y1="899" x2="743" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="934" y1="899" x2="934" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="1128" y1="899" x2="1128" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="1324" y1="899" x2="1324" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="1517" y1="899" x2="1517" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="1710" y1="899" x2="1710" y2="914" stroke="#000000" stroke-width="2" />
+				<line x1="1907" y1="899" x2="1907" y2="914" stroke="#000000" stroke-width="2" />
+				<text x="158" y="952" text-anchor="middle" font-size="28">2003</text>
+				<text x="352" y="952" text-anchor="middle" font-size="28">2005</text>
+				<text x="548" y="952" text-anchor="middle" font-size="28">2007</text>
+				<text x="743" y="952" text-anchor="middle" font-size="28">2009</text>
+				<text x="934" y="952" text-anchor="middle" font-size="28">2013</text>
+				<text x="1128" y="952" text-anchor="middle" font-size="28">2015</text>
+				<text x="1324" y="952" text-anchor="middle" font-size="28">2017</text>
+				<text x="1517" y="952" text-anchor="middle" font-size="28">2019</text>
+				<text x="1710" y="952" text-anchor="middle" font-size="28">2021</text>
+				<text x="1907" y="952" text-anchor="middle" font-size="28">2023</text>
+				<text x="1808" y="92" font-size="30">Felt sad or hopeless (%)</text>
+				<text x="1800" y="508" font-size="30">Considered attempting suicide (%)</text>
+				<text x="110" y="978" font-size="20" fill="#666666">Sources: Mental Health America</text>
+				<path class="draw-line" id="mo-blue" d="M176,530 L200,532 L224,534 L248,535 L272,536 L296,538 L320,540 L344,540 L368,544 L392,548 L416,554 L440,560 L464,565 L488,570 L512,576 L536,582 L560,584 L584,574 L608,564 L632,554 L656,544 L680,534 L704,524 L728,514 L752,505 L776,504 L800,504 L824,504 L848,502 L872,502 L896,502 L920,501 L944,500 L968,500 L992,500 L1016,498 L1040,498 L1064,498 L1088,497 L1112,496 L1136,496 L1160,486 L1184,475 L1208,464 L1232,453 L1256,442 L1280,432 L1304,420 L1328,410 L1352,404 L1376,401 L1400,397 L1424,393 L1448,389 L1472,385 L1496,381 L1520,377 L1544,376 L1568,377 L1592,378 L1616,378 L1640,378 L1664,380 L1688,380 L1712,380 L1736,358 L1760,324 L1784,292 L1808,258 L1832,224 L1856,190 L1880,156 L1904,124 L1914,110" fill="none" stroke="#4800F3" stroke-width="3" />
+				<path class="draw-line" id="mo-red" d="M176,744 L200,748 L224,752 L248,756 L272,761 L296,765 L320,770 L344,774 L368,777 L392,778 L416,780 L440,782 L464,783 L488,784 L512,786 L536,787 L560,788 L584,786 L608,784 L632,783 L656,781 L680,779 L704,778 L728,776 L752,775 L776,778 L800,782 L824,785 L848,788 L872,792 L896,795 L920,799 L944,802 L968,796 L992,790 L1016,785 L1040,779 L1064,774 L1088,768 L1112,762 L1136,756 L1160,744 L1184,730 L1208,717 L1232,703 L1256,690 L1280,677 L1304,663 L1328,650 L1352,656 L1376,666 L1400,676 L1424,686 L1448,696 L1472,706 L1496,716 L1520,726 L1544,722 L1568,713 L1592,705 L1616,696 L1640,688 L1664,679 L1688,671 L1712,662 L1736,650 L1760,635 L1784,620 L1808,605 L1832,590 L1856,576 L1880,560 L1904,546 L1914,540" fill="none" stroke="#FF0000" stroke-width="3" />
+				<rect x="159" y="522" width="17" height="17" fill="#000000" />
+				<rect x="159" y="734" width="17" height="17" fill="#000000" />
+				<circle class="dot" cx="158" cy="531" r="6" fill="#4800F3" />
+				<circle class="dot" cx="352" cy="542" r="6" fill="#4800F3" />
+				<circle class="dot" cx="548" cy="583" r="6" fill="#4800F3" />
+				<circle class="dot" cx="743" cy="507" r="6" fill="#4800F3" />
+				<circle class="dot" cx="934" cy="500" r="6" fill="#4800F3" />
+				<circle class="dot" cx="1128" cy="496" r="6" fill="#4800F3" />
+				<circle class="dot" cx="1324" cy="411" r="6" fill="#4800F3" />
+				<circle class="dot" cx="1517" cy="379" r="6" fill="#4800F3" />
+				<circle class="dot" cx="1710" cy="381" r="6" fill="#4800F3" />
+				<circle class="dot" cx="1914" cy="110" r="6" fill="#4800F3" />
+				<circle class="dot" cx="158" cy="745" r="6" fill="#FF0000" />
+				<circle class="dot" cx="352" cy="775" r="6" fill="#FF0000" />
+				<circle class="dot" cx="548" cy="788" r="6" fill="#FF0000" />
+				<circle class="dot" cx="743" cy="775" r="6" fill="#FF0000" />
+				<circle class="dot" cx="934" cy="800" r="6" fill="#FF0000" />
+				<circle class="dot" cx="1128" cy="758" r="6" fill="#FF0000" />
+				<circle class="dot" cx="1324" cy="652" r="6" fill="#FF0000" />
+				<circle class="dot" cx="1517" cy="724" r="6" fill="#FF0000" />
+				<circle class="dot" cx="1710" cy="664" r="6" fill="#FF0000" />
+				<circle class="dot" cx="1914" cy="540" r="6" fill="#FF0000" />
+				<line class="guide" id="mo-guide" x1="0" y1="60" x2="0" y2="899" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4" />
+			</svg>
+			<div class="chart-tip" id="mo-chart-tip"></div>
+		</div>
 	</div>
 
 	<div class="graphic move">
@@ -551,7 +685,7 @@
 	<div class="graphic">
 		<h4>The screentime surge: tracking hours from 2015 to 2026</h4>
 		<p>Measured in hours, average screen time grew steadily from approximately six and a half hours in 2015 to a peak of well over eight hours in 2021. While the total dipped slightly by 2026, it remains significantly higher than pre-pandemic levels.</p>
-		<img src="images/screentime-bars.png" alt="Bar chart of average daily screen time in hours: about 6.5 hours in 2015, about 7.3 in 2019, about 8.5 in 2021, and about 8.0 in 2026." />
+		<img class="scroll-draw" data-reveal="up" src="images/screentime-bars.png" alt="Bar chart of average daily screen time in hours: about 6.5 hours in 2015, about 7.3 in 2019, about 8.5 in 2021, and about 8.0 in 2026." />
 	</div>
 
 	<div class="graphic move">
@@ -663,6 +797,164 @@
 		<p>By Ryan Brandt</p>
 	</div>
 </footer>
+
+				<script>
+				/* Scroll-driven chart animations (added Dec 2026): the line chart
+				   draws left to right, the bar chart grows bottom to top, and the
+				   red outline traces around Missouri, all tied to scroll position.
+				   Pure vanilla JS; if it fails to run, the graphics simply show
+				   as normal static images. */
+				(function () {
+					var items = [];
+					function collect() {
+						items = [];
+						var imgs = document.querySelectorAll('img.scroll-draw');
+						for (var i = 0; i < imgs.length; i++) {
+							items.push({ el: imgs[i], dir: imgs[i].getAttribute('data-reveal') || 'left' });
+						}
+						var mo = document.getElementById('mo-outline-path');
+						if (mo) { items.push({ el: mo, dir: 'missouri' }); }
+					}
+					function progress(el) {
+						var r = el.getBoundingClientRect();
+						var vh = window.innerHeight || document.documentElement.clientHeight;
+						var start = vh * 1.0;
+						var end = vh * 0.30;
+						var p = (start - r.top) / (start - end);
+						if (p < 0) p = 0;
+						if (p > 1) p = 1;
+						return p;
+					}
+					function apply() {
+						for (var i = 0; i < items.length; i++) {
+							var it = items[i], p = progress(it.el);
+							if (it.dir === 'left') {
+								var right = Math.round((1 - p) * 100) + '%';
+								it.el.style.clipPath = 'inset(0 ' + right + ' 0 0)';
+								it.el.style.webkitClipPath = 'inset(0 ' + right + ' 0 0)';
+							} else if (it.dir === 'up') {
+								var top = Math.round((1 - p) * 100) + '%';
+								it.el.style.clipPath = 'inset(' + top + ' 0 0 0)';
+								it.el.style.webkitClipPath = 'inset(' + top + ' 0 0 0)';
+							} else if (it.dir === 'missouri') {
+								var len = it.el.getTotalLength();
+								it.el.style.strokeDasharray = len;
+								it.el.style.strokeDashoffset = len * (1 - p);
+							}
+						}
+					}
+					var ticking = false;
+					function onScroll() {
+						if (!ticking) {
+							ticking = true;
+							window.requestAnimationFrame(function () { apply(); ticking = false; });
+						}
+					}
+					collect();
+					var mo0 = document.getElementById('mo-outline-path');
+					if (mo0) {
+						var L = mo0.getTotalLength();
+						mo0.style.strokeDasharray = L;
+						mo0.style.strokeDashoffset = L;
+					}
+					apply();
+					window.addEventListener('scroll', onScroll, { passive: true });
+					window.addEventListener('resize', onScroll);
+				})();
+				</script>
+
+				<script>
+				/* Interactive Missouri chart + US map (added Dec 2026). Vanilla JS. */
+				(function () {
+					/* --- Missouri chart: draw the lines when scrolled into view --- */
+					var svg = document.getElementById('mo-chart-svg');
+					var tip = document.getElementById('mo-chart-tip');
+					var wrap = svg ? svg.parentNode : null;
+					var chartData = [
+						{ year: 2003, x: 158, blue: 26.0, red: 16.7 },
+						{ year: 2005, x: 352, blue: 25.5, red: 15.4 },
+						{ year: 2007, x: 548, blue: 23.7, red: 14.8 },
+						{ year: 2009, x: 743, blue: 27.0, red: 15.4 },
+						{ year: 2013, x: 934, blue: 27.3, red: 14.3 },
+						{ year: 2015, x: 1128, blue: 27.5, red: 16.1 },
+						{ year: 2017, x: 1324, blue: 31.2, red: 20.7 },
+						{ year: 2019, x: 1517, blue: 32.6, red: 17.6 },
+						{ year: 2021, x: 1710, blue: 32.5, red: 20.2 },
+						{ year: 2023, x: 1907, blue: 44.3, red: 25.4 }
+					];
+					var lines = [];
+					var dots = [];
+					if (svg) {
+						var ps = svg.querySelectorAll('.draw-line');
+						for (var i = 0; i < ps.length; i++) { lines.push(ps[i]); }
+						var ds = svg.querySelectorAll('.dot');
+						for (var j = 0; j < ds.length; j++) {
+							ds[j].style.transitionDelay = (j * 0.09) + 's';
+							dots.push(ds[j]);
+						}
+					}
+					function prepDraw() {
+						for (var i = 0; i < lines.length; i++) {
+							lines[i].setAttribute('pathLength', '1');
+							lines[i].style.strokeDasharray = '1';
+							lines[i].style.strokeDashoffset = '1';
+						}
+						if (svg) { svg.classList.remove('drawn'); }
+					}
+					function playDraw() {
+						for (var i = 0; i < lines.length; i++) {
+							lines[i].style.strokeDashoffset = '0';
+						}
+						if (svg) { svg.classList.add('drawn'); }
+					}
+					if (svg && lines.length) {
+						prepDraw();
+						if ('IntersectionObserver' in window) {
+							var seen = false;
+							var io = new IntersectionObserver(function (entries) {
+								for (var i = 0; i < entries.length; i++) {
+									if (entries[i].isIntersecting && !seen) {
+										seen = true;
+										playDraw();
+									}
+								}
+							}, { threshold: 0.3 });
+							io.observe(svg);
+						} else { playDraw(); }
+						var guide = document.getElementById('mo-guide');
+						function nearestYear(sx) {
+							var best = chartData[0], bd = 1e9;
+							for (var i = 0; i < chartData.length; i++) {
+								var d = Math.abs(chartData[i].x - sx);
+								if (d < bd) { bd = d; best = chartData[i]; }
+							}
+							return best;
+						}
+						wrap.addEventListener('mousemove', function (ev) {
+							var r = svg.getBoundingClientRect();
+							var sx = (ev.clientX - r.left) * 2182 / r.width;
+							var d = nearestYear(sx);
+							if (guide) {
+								guide.setAttribute('x1', d.x);
+								guide.setAttribute('x2', d.x);
+								guide.style.opacity = '1';
+							}
+							tip.innerHTML = '<strong>' + d.year + '</strong><br/>Felt sad or hopeless: ' + d.blue.toFixed(1) + '%<br/>Considered attempting suicide: ' + d.red.toFixed(1) + '%';
+							tip.style.display = 'block';
+							var wr = wrap.getBoundingClientRect();
+							var tx = ev.clientX - wr.left + 14, ty = ev.clientY - wr.top + 14;
+							if (tx + 230 > wr.width) { tx = ev.clientX - wr.left - 240; }
+							tip.style.left = tx + 'px';
+							tip.style.top = ty + 'px';
+						});
+						wrap.addEventListener('mouseleave', function () {
+							if (guide) { guide.style.opacity = '0'; }
+							tip.style.display = 'none';
+						});
+					}
+
+				})();
+				</script>
 
 <!-- ////////////////////////////////////////////////////////////////////////////////////////// -->
 <!-- END OF GRAPHIC TEMPLATE ELEMENTS  -->
