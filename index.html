@@ -478,14 +478,14 @@
 				#mo-chart-svg .guide {
 					opacity: 0;
 				}
-				/* Red circle around Missouri on the Datawrapper map (added Dec 2026). */
-				.map-circle-wrap {
+				/* Red outline tracing Missouri on the Datawrapper map (added Dec 2026). */
+				.map-outline-wrap {
 					position: relative;
 				}
-				.map-circle-wrap iframe {
+				.map-outline-wrap iframe {
 					display: block;
 				}
-				.mo-circle {
+				.mo-outline {
 					position: absolute;
 					left: 0;
 					top: 0;
@@ -493,11 +493,7 @@
 					height: 100%;
 					pointer-events: none;
 				}
-				.mo-circle ellipse {
-					fill: none;
-					stroke: #FF0000;
-					stroke-width: 3;
-					vector-effect: non-scaling-stroke;
+				.mo-outline path {
 					transition: stroke-dashoffset 1.6s ease-in-out;
 				}
 				.chart-tip, .map-tip {
@@ -573,9 +569,9 @@
 		<h4>The national mental health landscape amongst adolescents</h4>
 		<p>Each state supports youth mental health, differently. The lightest blue areas (ranked 1-13) represent states with the lowest rates of mental illness and the best access to professional care for adolescents. Meanwhile, the darkest blue regions (ranked 39-51) highlight states facing a higher prevalence of youth mental illness alongside restricted access to necessary services.</p>
 		<p>Missouri ranks 38th for youth experiencing major depression, according to Mental Health America. On this overall prevalence ranking, Missouri is 40th.</p>
-		<div class="map-circle-wrap" id="mo-circle-wrap">
+		<div class="map-outline-wrap" id="mo-outline-wrap">
 			<iframe title="Prevalence ranking" aria-label="Map" id="datawrapper-chart-RY6jZ" src="https://datawrapper.dwcdn.net/RY6jZ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="600"></iframe>
-			<svg class="mo-circle" id="mo-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="57" cy="51" rx="8.2" ry="13.5" pathLength="1" /></svg>
+			<svg class="mo-outline" id="mo-outline-svg" viewBox="0 0 165 100" aria-hidden="true" focusable="false"><g transform="translate(94.05,51) scale(0.08288,0.08424) translate(-1140.5,-496)"><path id="mo-outline-path" d="M1226,511 L1238,534 L1250,559 L1236,586 L1229,588 L1189,569 L1170,570 L1126,572 L1108,573 L1088,574 L1066,575 L1065,549 L1065,529 L1063,484 L1061,466 L1054,441 L1031,406 L1049,406 L1080,405 L1105,405 L1126,404 L1155,404 L1165,413 L1171,437 L1189,455 L1212,474 Z" fill="none" stroke="#FF0000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" /></g></svg>
 		</div>
 		<script type="text/javascript">!function(){"use strict";window.addEventListener("message",(function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data["datawrapper-height"][t]+"px";e[r].style.height=i}}}))}();</script>
 	</div>
@@ -978,28 +974,28 @@
 						});
 					}
 
-					/* --- Missouri circle: draw a red circle around Missouri when the map scrolls into view --- */
-					var circleSvg = document.getElementById('mo-circle-svg');
-					var circleWrap = document.getElementById('mo-circle-wrap');
-					var circleEl = circleSvg ? circleSvg.querySelector('ellipse') : null;
-					if (circleEl) {
-						circleEl.style.strokeDasharray = '1';
-						circleEl.style.strokeDashoffset = '1';
-						var circleSeen = false;
-						var drawCircle = function () {
-							circleEl.style.strokeDashoffset = '0';
+					/* --- Missouri outline: trace the red outline around Missouri when the map scrolls into view --- */
+					var outlineSvg = document.getElementById('mo-outline-svg');
+					var outlineWrap = document.getElementById('mo-outline-wrap');
+					var outlinePath = document.getElementById('mo-outline-path');
+					if (outlinePath) {
+						outlinePath.style.strokeDasharray = '1';
+						outlinePath.style.strokeDashoffset = '1';
+						var outlineSeen = false;
+						var drawOutline = function () {
+							outlinePath.style.strokeDashoffset = '0';
 						};
-						if ('IntersectionObserver' in window && circleWrap) {
-							var cio = new IntersectionObserver(function (entries) {
+						if ('IntersectionObserver' in window && outlineWrap) {
+							var oio = new IntersectionObserver(function (entries) {
 								for (var i = 0; i < entries.length; i++) {
-									if (entries[i].isIntersecting && !circleSeen) {
-										circleSeen = true;
-										drawCircle();
+									if (entries[i].isIntersecting && !outlineSeen) {
+										outlineSeen = true;
+										drawOutline();
 									}
 								}
 							}, { threshold: 0.3 });
-							cio.observe(circleWrap);
-						} else { drawCircle(); }
+							oio.observe(outlineWrap);
+						} else { drawOutline(); }
 					}
 
 				})();
