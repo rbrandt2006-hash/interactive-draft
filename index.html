@@ -808,11 +808,12 @@
 </footer>
 
 				<script>
-				/* Scroll-driven chart animations (added Dec 2026): the line chart
-				   draws left to right, the bar chart grows bottom to top, and the
-				   red outline traces around Missouri, all tied to scroll position.
-				   Pure vanilla JS; if it fails to run, the graphics simply show
-				   as normal static images. */
+				/* Scroll-driven chart animations (added Dec 2026): the bar chart
+				   grows bottom to top, tied to scroll position. The Missouri line
+				   chart and the red Missouri outline are drawn once by
+				   IntersectionObserver in the script below, so they stay drawn
+				   after they appear. Pure vanilla JS; if it fails to run, the
+				   graphics simply show as normal static images. */
 				(function () {
 					var items = [];
 					function collect() {
@@ -821,8 +822,6 @@
 						for (var i = 0; i < imgs.length; i++) {
 							items.push({ el: imgs[i], dir: imgs[i].getAttribute('data-reveal') || 'left' });
 						}
-						var mo = document.getElementById('mo-outline-path');
-						if (mo) { items.push({ el: mo, dir: 'missouri' }); }
 					}
 					function progress(el) {
 						var r = el.getBoundingClientRect();
@@ -845,10 +844,6 @@
 								var top = Math.round((1 - p) * 100) + '%';
 								it.el.style.clipPath = 'inset(' + top + ' 0 0 0)';
 								it.el.style.webkitClipPath = 'inset(' + top + ' 0 0 0)';
-							} else if (it.dir === 'missouri') {
-								var len = it.el.getTotalLength();
-								it.el.style.strokeDasharray = len;
-								it.el.style.strokeDashoffset = len * (1 - p);
 							}
 						}
 					}
@@ -860,12 +855,6 @@
 						}
 					}
 					collect();
-					var mo0 = document.getElementById('mo-outline-path');
-					if (mo0) {
-						var L = mo0.getTotalLength();
-						mo0.style.strokeDasharray = L;
-						mo0.style.strokeDashoffset = L;
-					}
 					apply();
 					window.addEventListener('scroll', onScroll, { passive: true });
 					window.addEventListener('resize', onScroll);
