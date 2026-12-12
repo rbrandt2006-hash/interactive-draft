@@ -431,14 +431,6 @@
 					width: 100%;
 					height: auto;
 				}
-				.map-frame svg.mo-outline {
-					position: absolute;
-					left: 24px;
-					top: 24px;
-					width: calc(100% - 48px);
-					height: calc(100% - 48px);
-					pointer-events: none;
-				}
 
 				/* Interactive chart + map (added Dec 2026). */
 				.chart-wrap {
@@ -461,24 +453,6 @@
 				}
 				#mo-chart-svg .guide {
 					opacity: 0;
-				}
-				/* Red circle around Missouri on the Datawrapper map (added Dec 2026). */
-				.map-outline-wrap {
-					position: relative;
-				}
-				.map-outline-wrap iframe {
-					display: block;
-				}
-				.mo-outline {
-					position: absolute;
-					left: 0;
-					top: 0;
-					width: 100%;
-					height: 100%;
-					pointer-events: none;
-				}
-				.mo-outline ellipse {
-					transition: stroke-dashoffset 1.6s ease-in-out;
 				}
 				.chart-tip, .map-tip {
 					position: absolute;
@@ -567,10 +541,7 @@
 			</table>
 			<p>Source: <a href="https://mhanational.org/wp-content/uploads/2026/11/2026-State-of-Mental-Health-in-America-FINAL.pdf">Mental Health America</a></p>
 		</div>
-		<div class="map-outline-wrap" id="mo-outline-wrap">
-			<iframe title="Prevalence ranking" aria-label="Map" id="datawrapper-chart-RY6jZ" src="https://datawrapper.dwcdn.net/RY6jZ/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="600"></iframe>
-			<svg class="mo-outline" id="mo-outline-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse id="mo-outline-circle" cx="58" cy="50" rx="7.5" ry="14" fill="none" stroke="#FF0000" stroke-width="0.4" pathLength="1" /></svg>
-		</div>
+		<iframe title="Prevalence ranking" aria-label="Map" id="datawrapper-chart-RY6jZ" src="https://datawrapper.dwcdn.net/RY6jZ/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="600"></iframe>
 		<script type="text/javascript">!function(){"use strict";window.addEventListener("message",(function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data["datawrapper-height"][t]+"px";e[r].style.height=i}}}))}();</script>
 	</div>
 </section>
@@ -919,30 +890,6 @@
 							if (guide) { guide.style.opacity = '0'; }
 							tip.style.display = 'none';
 						});
-					}
-
-					/* --- Missouri circle: draw the red circle around Missouri when the map scrolls into view --- */
-					var outlineSvg = document.getElementById('mo-outline-svg');
-					var outlineWrap = document.getElementById('mo-outline-wrap');
-					var outlineCircle = document.getElementById('mo-outline-circle');
-					if (outlineCircle) {
-						outlineCircle.style.strokeDasharray = '1';
-						outlineCircle.style.strokeDashoffset = '1';
-						var outlineSeen = false;
-						var drawOutline = function () {
-							outlineCircle.style.strokeDashoffset = '0';
-						};
-						if ('IntersectionObserver' in window && outlineWrap) {
-							var oio = new IntersectionObserver(function (entries) {
-								for (var i = 0; i < entries.length; i++) {
-									if (entries[i].isIntersecting && !outlineSeen) {
-										outlineSeen = true;
-										drawOutline();
-									}
-								}
-							}, { threshold: 0.3 });
-							oio.observe(outlineWrap);
-						} else { drawOutline(); }
 					}
 
 				})();
